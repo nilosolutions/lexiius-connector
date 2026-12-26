@@ -100,13 +100,9 @@ async fn connect_handler(Json(body): Json<ConnectBody>) -> impl IntoResponse {
         return error_response(StatusCode::BAD_REQUEST, "url_no_permitida", "La URL debe apuntar a un dominio de Lexiius").into_response();
     }
 
-REPLACED
-        return error_response(
-            StatusCode::BAD_REQUEST,
-            "nodejs_requerido",
-            "Node.js no está instalado. Descargalo gratis en https://nodejs.org — tarda 2 minutos.",
-        ).into_response();
-    }
+    // Desde 312bfcc el servidor MCP va como .exe propio: Node.js ya no es requisito.
+    // La versión se informa igual, solo como dato.
+    let (_, node_version) = check_nodejs();
 
     let claude_running = claude_config::is_claude_running();
 
