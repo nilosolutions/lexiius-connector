@@ -29,6 +29,10 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libgtk-3-dev
       - uses: dtolnay/rust-toolchain@stable
+      # tauri-build exige que exista el sidecar de externalBin para el triple de Linux.
+      # Las pruebas no lo ejecutan: alcanza con un archivo vacío (el real se arma en build-windows).
+      - name: Sidecar de relleno para las pruebas
+        run: mkdir -p src-tauri/bin && touch src-tauri/bin/lexiius-mcp-server-x86_64-unknown-linux-gnu
       - run: cd src-tauri && cargo test
 
   build-windows:
